@@ -10,6 +10,8 @@ const loginData = JSON.parse(JSON.stringify(require('../Test-Data/loginData.json
 const productData = JSON.parse(JSON.stringify(require('../Test-Data/productsPageData.json')))
 
 
+// End-to-end: places an order, opens it from the order history, and checks
+// that the order summary page is shown.
 test('Order Summary Page', async({page}) => {
     const LoginPage = new loginPage(page)
     const ProductsPage = new productsPage(page)

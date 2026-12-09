@@ -6,6 +6,8 @@ const loginData = JSON.parse(JSON.stringify(require('../Test-Data/loginData.json
 const productData = JSON.parse(JSON.stringify(require('../Test-Data/productsPageData.json')))
 const checkOutData = JSON.parse(JSON.stringify(require('../Test-Data/checkOutPageData.json')))
 
+// Full flow up to placing an order: sign in -> add product to cart ->
+// checkout -> select country -> place order.
 test('Products Page', async({page}) => {
     const LoginPage = new loginPage(page)
     const ProductsPage = new productsPage(page)

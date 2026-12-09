@@ -1,3 +1,4 @@
+# Runs the Playwright test suite on every push and pull request to main/master.
 name: Playwright Tests
 on:
   push:
@@ -19,6 +20,7 @@ jobs:
       run: npx playwright install --with-deps
     - name: Run Playwright tests
       run: npx playwright test 
+    # Uncomment to save the HTML report as a downloadable build artifact.
     # - uses: actions/upload-artifact@v3
     #   if: always()
     #   with:

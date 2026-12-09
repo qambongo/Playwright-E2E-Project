@@ -1,5 +1,6 @@
 // @ts-check
 const { defineConfig, devices } = require('@playwright/test');
+// Default timeout for expect() assertions: 50 seconds (10 * 5000 ms).
 export default defineConfig({
   expect: {
     timeout: 10 * 5000,
@@ -11,13 +12,17 @@ module.exports = defineConfig({
   testDir: './tests',
 
   fullyParallel: true,
+  // Fail the CI run if a test.only() was committed by mistake.
   forbidOnly: !!process.env.CI,
   // retries: 1,
+  // Run one test at a time. All specs log in as the same user and place
+  // orders, so running them in parallel could make them interfere.
   workers:1,
+  // Writes an HTML report to playwright-report/. Open it with `npx playwright show-report`.
   reporter: 'html',
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
-
+    // Keep a trace, screenshot and video only when a test fails, for debugging.
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
     video:'retain-on-failure',

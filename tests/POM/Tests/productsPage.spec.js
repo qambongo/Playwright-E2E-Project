@@ -4,6 +4,8 @@ const { productsPage } = require ('../Pages/productsPage')
 const loginData = JSON.parse(JSON.stringify(require('../Test-Data/loginData.json')))
 const productData = JSON.parse(JSON.stringify(require('../Test-Data/productsPageData.json')))
 
+// Signs in, adds the product from Test-Data/productsPageData.json to the cart,
+// then opens the cart and goes to checkout.
 test('Products Page', async({page}) => {
     const LoginPage = new loginPage(page)
     const ProductsPage = new productsPage(page)

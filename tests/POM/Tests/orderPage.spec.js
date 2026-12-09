@@ -8,6 +8,8 @@ const checkOutData = JSON.parse(JSON.stringify(require('../Test-Data/checkOutPag
 const loginData = JSON.parse(JSON.stringify(require('../Test-Data/loginData.json')))
 const productData = JSON.parse(JSON.stringify(require('../Test-Data/productsPageData.json')))
 
+// Places an order, reads its ID from the thank-you page, then finds that
+// order in the order history and opens it with "View".
 test('Orders Page', async({page}) => {
     const LoginPage = new loginPage(page)
     const ProductsPage = new productsPage(page)

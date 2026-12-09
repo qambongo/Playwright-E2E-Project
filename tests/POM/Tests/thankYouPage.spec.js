@@ -8,6 +8,8 @@ const loginData = JSON.parse(JSON.stringify(require('../Test-Data/loginData.json
 const productData = JSON.parse(JSON.stringify(require('../Test-Data/productsPageData.json')))
 
 
+// Places an order, then uses the "Orders" button on the thank-you page
+// to open the order history.
 test('Thank You Page', async({page}) => {
     const LoginPage = new loginPage(page)
     const ProductsPage = new productsPage(page)
